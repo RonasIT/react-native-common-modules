@@ -1,7 +1,7 @@
 const path = require('path');
-const { getDefaultConfig } = require('@expo/metro-config');
+const { getDefaultConfig } = require('expo/metro-config');
 const { withNxMetro } = require('@nx/expo');
-const { mergeConfig } = require('metro-config');
+const { mergeConfig } = require('@expo/metro/metro-config');
 
 const appRoot = __dirname;
 const monorepoRoot = path.resolve(appRoot, '../..');
@@ -11,7 +11,7 @@ const { assetExts, sourceExts } = defaultConfig.resolver;
  * Metro configuration
  * https://facebook.github.io/metro/docs/configuration
  *
- * @type {import('metro-config').MetroConfig}
+ * @type {import('@expo/metro/metro-config').MetroConfig}
  */
 const customConfig = {
   transformer: {
