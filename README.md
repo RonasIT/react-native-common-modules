@@ -122,9 +122,21 @@ const handlePickImage = async (source: ImagePickerSource) => {
 };
 ```
 
+> **_NOTE:_** Since Expo SDK 56 the global `fetch` on iOS and Android is `expo/fetch`, which may not support the `{ uri, type, name }` file parts created by `getFormData`. If the upload fails, send the form data with `XMLHttpRequest` (e.g. axios) or switch the global `fetch` back to the React Native implementation with `EXPO_PUBLIC_USE_RN_FETCH=1`.
+
 #### 3. WebSocket
 
 > **_NOTE:_** Required dependencies: `@pusher/pusher-websocket-react-native`, `pusher-js`
+
+> **_NOTE:_** On Android, a release build with code shrinking enabled (the default in the Expo SDK 58 template) fails in R8 with `Missing class org.slf4j.impl.StaticLoggerBinder`, which comes from `@pusher/pusher-websocket-react-native` (via `pusher-java-client` → `Java-WebSocket` → `slf4j`). To fix it, add the `-dontwarn org.slf4j.impl.StaticLoggerBinder` rule, e.g. with `expo-build-properties` in your app config:
+>
+> ```ts
+> plugins: [
+>   ['expo-build-properties', {
+>     android: { extraProguardRules: '-dontwarn org.slf4j.impl.StaticLoggerBinder' },
+>   }],
+> ],
+> ```
 
 `WebSocketService` manages WebSocket connections using [Pusher](https://pusher.com/) and can work in both web and mobile applications.
 Doesn't support Expo Go.
