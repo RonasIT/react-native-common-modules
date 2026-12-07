@@ -126,6 +126,16 @@ const handlePickImage = async (source: ImagePickerSource) => {
 
 > **_NOTE:_** Required dependencies: `@pusher/pusher-websocket-react-native`, `pusher-js`
 
+> **_NOTE:_** On Android, a release build with code shrinking enabled (the default in the Expo SDK 58 template) fails in R8 with `Missing class org.slf4j.impl.StaticLoggerBinder`, which comes from `@pusher/pusher-websocket-react-native` (via `pusher-java-client` → `Java-WebSocket` → `slf4j`). To fix it, add the `-dontwarn org.slf4j.impl.StaticLoggerBinder` rule, e.g. with `expo-build-properties` in your app config:
+>
+> ```ts
+> plugins: [
+>   ['expo-build-properties', {
+>     android: { extraProguardRules: '-dontwarn org.slf4j.impl.StaticLoggerBinder' },
+>   }],
+> ],
+> ```
+
 `WebSocketService` manages WebSocket connections using [Pusher](https://pusher.com/) and can work in both web and mobile applications.
 Doesn't support Expo Go.
 

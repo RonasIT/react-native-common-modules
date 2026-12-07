@@ -22,6 +22,8 @@ export class WebSocketService<TChannelName extends string = string> extends Base
   /** @inheritdoc */
   public init(tokenGetter?: string | (() => string), handlers: WebSocketHandlers = {}): void {
     const authURL = this.options.authURL;
+    // NOTE: @pusher/pusher-websocket-react-native >= 1.3.6 types ports as wrapper `Number`, pusher-js expects `number`
+    const { wsPort, wssPort, ...restHandlers } = handlers;
     this.pusher = new Pusher(this.options.apiKey, {
       ...omit(this.options, ['authURL', 'apiKey', 'useTLS']),
       forceTLS: this.options.useTLS,
@@ -40,7 +42,9 @@ export class WebSocketService<TChannelName extends string = string> extends Base
             },
           }
         : undefined,
-      ...handlers,
+      ...restHandlers,
+      ...(wsPort !== undefined && { wsPort: Number(wsPort) }),
+      ...(wssPort !== undefined && { wssPort: Number(wssPort) }),
     });
   }
 

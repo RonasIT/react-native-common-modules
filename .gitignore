@@ -64,3 +64,9 @@ cache/
 
 # Generated files for npm publishing
 src/lib/README.md
+
+.nx/migrate-runs
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing

@@ -2,6 +2,29 @@ import * as ImagePicker from 'expo-image-picker';
 import { Alert, Linking } from 'react-native';
 import { ImagePickerSource, ImagePickerError } from './enums';
 
+/** Local file compatible with both React Native XHR and expo/fetch. */
+class FormDataFile {
+  constructor(
+    public readonly uri: string,
+    public readonly name: string | undefined,
+    public readonly type: string,
+  ) {}
+
+  // XHR spreads own fields into the native payload; this method must stay on the prototype.
+  public bytes(): Promise<Uint8Array> {
+    let fileSystem: { File: new (uri: string) => { bytes(): Promise<Uint8Array> } };
+
+    try {
+      // Only expo/fetch needs this optional peer; XHR reads the own uri/name/type fields.
+      fileSystem = require('expo-file-system');
+    } catch {
+      return Promise.reject(new Error('expo-file-system is required to send the image with expo/fetch'));
+    }
+
+    return new fileSystem.File(this.uri).bytes();
+  }
+}
+
 /**
  * Gives the application access to the **camera** and **image gallery**.
  *
@@ -27,7 +50,7 @@ export class ImagePickerService {
     const formData = new FormData();
     const match = /\.(\w+)$/.exec(uri);
     const type = match ? `image/${match[1]}` : 'image';
-    formData.append(name || 'file', { uri, type, name: match?.[1] } as any);
+    formData.append(name || 'file', new FormDataFile(uri, match?.[1], type) as any);
 
     return formData;
   }
