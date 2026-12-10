@@ -64,6 +64,7 @@
     "react-native": "*",
     "@reduxjs/toolkit": "*",
     "expo-constants": "*",
+    "expo-file-system": "*",
     "expo-image-picker": "*",
     "expo-localization": "*",
     "expo-modules-core": "*",
@@ -74,7 +75,8 @@
     "react-native-safe-area-context": "*",
     "reactotron-react-native": "*",
     "reactotron-redux": "*",
-    "reactotron-react-js": "*"
+    "reactotron-react-js": "*",
+    "reactotron-core-client": "*"
   },
   "peerDependenciesMeta": {
     "@pusher/pusher-websocket-react-native": {
@@ -87,6 +89,9 @@
       "optional": true
     },
     "expo-constants": {
+      "optional": true
+    },
+    "expo-file-system": {
       "optional": true
     },
     "expo-image-picker": {
@@ -117,6 +122,9 @@
       "optional": true
     },
     "reactotron-react-js": {
+      "optional": true
+    },
+    "reactotron-core-client": {
       "optional": true
     }
   }

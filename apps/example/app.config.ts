@@ -1,5 +1,6 @@
-import { ExpoConfig } from '@expo/config';
-import { EASConfig } from 'expo-constants/build/Constants.types';
+import type { ExpoConfig } from 'expo/config';
+
+type EASConfig = { projectId?: string };
 
 const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig } & typeof extra } => {
   const projectId = '';
@@ -15,14 +16,8 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     slug: 'example-app',
     scheme: 'example-dev',
     version: '0.1.0',
-    newArchEnabled: true,
     orientation: 'portrait',
     icon: './assets/icon.png',
-    splash: {
-      image: './assets/splash.png',
-      resizeMode: 'contain',
-      backgroundColor: '#ffffff',
-    },
     updates: {
       url: `https://u.expo.dev/${projectId}`,
     },
@@ -42,7 +37,10 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         backgroundColor: '#FFFFFF',
       },
     },
-    plugins: ['expo-router'],
+    plugins: [
+      'expo-router',
+      ['expo-splash-screen', { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#ffffff' }],
+    ],
     extra,
   };
 };
