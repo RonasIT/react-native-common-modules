@@ -67,7 +67,7 @@
     "expo-file-system": "*",
     "expo-image-picker": "*",
     "expo-localization": "*",
-    "expo-modules-core": "*",
+    "expo": "*",
     "expo-notifications": "*",
     "expo-router": "*",
     "i18n-js": "*",
@@ -100,7 +100,7 @@
     "expo-localization": {
       "optional": true
     },
-    "expo-modules-core": {
+    "expo": {
       "optional": true
     },
     "expo-notifications": {
