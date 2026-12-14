@@ -63,6 +63,7 @@ Used in the root `App` component.
 - `apiConfig` (optional) - API configuration for subscribing and unsubscribing the device (when `subscribeDevice` and `unsubscribeDevice` are not provided).
 - `apiErrorHandler` (optional) - API error handler for subscribe/unsubscribe functions.
 - `getTokenErrorHandler` (optional) - handler for error that occur when attempting to obtain a push notifications token.
+- `onTokenError` (optional) - handler for errors thrown while obtaining the push notifications token (e.g. `getExpoPushTokenAsync` network failures). Without it, the error is rethrown.
 
 **Example:**
 

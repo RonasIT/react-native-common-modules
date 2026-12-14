@@ -23,6 +23,8 @@ export type UsePushNotificationsArgs = ObtainPushNotificationsTokenArgs & {
   onNotificationResponse?: (notification: Notifications.Notification) => void;
   /** API error handler for subscribe/unsubscribe functions. */
   apiErrorHandler?: (response: Response) => void;
+  /** Handler for errors thrown while obtaining the push notifications token. Without it, the error is rethrown. */
+  onTokenError?: (error: unknown) => void;
 } & (
     | {
         /** Custom function for subscribing the device. */
@@ -62,6 +64,7 @@ export const usePushNotifications = ({
   apiConfig,
   apiErrorHandler,
   getTokenErrorHandler,
+  onTokenError,
 }: UsePushNotificationsArgs): void => {
   const [pushToken, setPushToken] = useState(pushNotificationsService.pushToken);
 
@@ -112,8 +115,16 @@ export const usePushNotifications = ({
   }, [pushToken, isAuthenticated]);
 
   const setPushNotificationsToken = async (): Promise<void> => {
-    const token = await pushNotificationsService.obtainPushNotificationsToken({ getTokenErrorHandler });
-    token && setPushToken(token);
+    try {
+      const token = await pushNotificationsService.obtainPushNotificationsToken({ getTokenErrorHandler });
+      token && setPushToken(token);
+    } catch (error) {
+      if (!onTokenError) {
+        throw error;
+      }
+
+      onTokenError(error);
+    }
   };
 
   useEffect(() => {
