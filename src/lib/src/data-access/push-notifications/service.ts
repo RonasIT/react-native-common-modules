@@ -1,5 +1,5 @@
+import { PermissionStatus } from 'expo';
 import Constants from 'expo-constants';
-import { PermissionStatus } from 'expo-modules-core';
 import * as Notifications from 'expo-notifications';
 import { Alert, Linking, Platform } from 'react-native';
 
